@@ -1,0 +1,76 @@
+<resources>
+    <string name="app_name">Topics Grid</string>
+
+    <string name="architecture">Architecture</string>
+    <string name="architecture_sub">54</string>
+
+    <string name="automative">Automative</string>
+    <string name="automative_sub">22</string>
+
+    <string name="biology">Biology</string>
+    <string name="biology_sub">36</string>
+
+    <string name="business">Business</string>
+    <string name="business_sub">108</string>
+
+    <string name="crafts">Crafts</string>
+    <string name="crafts_sub">12</string>
+
+    <string name="culinary">Culinary</string>
+    <string name="culinary_sub">79</string>
+
+    <string name="design">Design</string>
+    <string name="design_sub">82</string>
+
+    <string name="drawing">Drawing</string>
+    <string name="drawing_sub">33</string>
+
+    <string name="ecology">Ecology</string>
+    <string name="ecology_sub">45</string>
+
+    <string name="engineering">Engineering</string>
+    <string name="engineering_sub">34</string>
+
+    <string name="fashion">Fashion</string>
+    <string name="fashion_sub">77</string>
+
+    <string name="film">Film</string>
+    <string name="film_sub">81</string>
+
+    <string name="finance">Finance</string>
+    <string name="finance_sub">202</string>
+
+    <string name="gaming">Gaming</string>
+    <string name="gaming_sub">308</string>
+
+    <string name="geology">Geology</string>
+    <string name="geology_sub">21</string>
+
+    <string name="history">History</string>
+    <string name="history_sub">122</string>
+
+    <string name="journalism">Journalism</string>
+    <string name="journalism_sub">8</string>
+
+    <string name="law">Law</string>
+    <string name="law_sub">43</string>
+
+    <string name="lifestyle">Lifestyle</string>
+    <string name="lifestyle_sub">17</string>
+
+    <string name="music">Music</string>
+    <string name="music_sub">9</string>
+
+    <string name="painting">Painting</string>
+    <string name="painting_sub">71</string>
+
+    <string name="photography">Photography</string>
+    <string name="photography_sub">55</string>
+
+    <string name="physics">Physics</string>
+    <string name="physics_sub">18</string>
+
+    <string name="tech">Tech</string>
+    <string name="tech_sub">89</string>
+
+</resources>

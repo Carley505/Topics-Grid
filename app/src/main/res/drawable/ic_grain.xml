@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    ic_grain.xml
+    Recreated from the Material Design "grain" icon (24dp, viewportWidth/Height = 24).
+    Original source: Material Design Icons — https://fonts.google.com/icons?icon.query=grain
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+
+    <!--
+        The Material "grain" icon consists of 9 small filled circles
+        arranged in a 3-column staggered dot-pattern grid.
+
+        Row 1 (y ≈ 4):   x = 4,  10, 16
+        Row 2 (y ≈ 9):   x = 7,  13, 19
+        Row 3 (y ≈ 14):  x = 4,  10, 16
+        Row 4 (y ≈ 19):  x = 7,  13, 19
+
+        Each dot is a circle of radius 1.
+        Drawn as a path using the "move, arc, arc" trick to form a circle.
+    -->
+
+    <!-- Row 1 -->
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M4,5 a1,1 0 1,0 2,0 a1,1 0 1,0 -2,0" />
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M10,5 a1,1 0 1,0 2,0 a1,1 0 1,0 -2,0" />
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M16,5 a1,1 0 1,0 2,0 a1,1 0 1,0 -2,0" />
+
+    <!-- Row 2 (offset) -->
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M7,10 a1,1 0 1,0 2,0 a1,1 0 1,0 -2,0" />
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M13,10 a1,1 0 1,0 2,0 a1,1 0 1,0 -2,0" />
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M19,10 a1,1 0 1,0 2,0 a1,1 0 1,0 -2,0" />
+
+    <!-- Row 3 -->
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M4,15 a1,1 0 1,0 2,0 a1,1 0 1,0 -2,0" />
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M10,15 a1,1 0 1,0 2,0 a1,1 0 1,0 -2,0" />
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M16,15 a1,1 0 1,0 2,0 a1,1 0 1,0 -2,0" />
+
+    <!-- Row 4 (offset) -->
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M7,20 a1,1 0 1,0 2,0 a1,1 0 1,0 -2,0" />
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M13,20 a1,1 0 1,0 2,0 a1,1 0 1,0 -2,0" />
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M19,20 a1,1 0 1,0 2,0 a1,1 0 1,0 -2,0" />
+
+</vector>
