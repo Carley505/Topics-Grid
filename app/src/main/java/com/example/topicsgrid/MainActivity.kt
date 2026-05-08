@@ -4,21 +4,34 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.wrapContentSize
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.GridItemSpan
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.grid.itemsIndexed
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardColors
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -62,7 +75,7 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun TopicsGridApp() {
     Column() {
-        ExampleCard()
+        TestCompose()
     }
 }
 
@@ -98,18 +111,30 @@ fun TopicsCard(topic: Topic, modifier: Modifier = Modifier) {
 }
 
 @Composable
-fun ExampleCard() {
-    Card(
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceVariant
-        ),
-        modifier = Modifier.size(width = 240.dp, height = 100.dp)
+fun TestCompose() {
+    val sections = (0 until 25).toList().chunked(5)
+    LazyVerticalGrid(
+        columns = GridCells.Fixed(3),
+        horizontalArrangement = Arrangement.spacedBy(16.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
-        Text(
-            text = "Hello there"
-        )
+        sections.forEachIndexed { index, items ->
+            item(span = { GridItemSpan(maxLineSpan) }) {
+                Text(
+                    "This is section $index",
+                    Modifier.height(80.dp).border(1.dp, Color.DarkGray).wrapContentSize()
+                )
+            }
+            items(items, span = { GridItemSpan(1) }) {
+                Text(
+                    "This is item $it",
+                    Modifier.height(80.dp).border(1.dp, Color.Blue).wrapContentSize()
+                    )
+            }
+        }
     }
 }
+
 
 @Preview(
     showBackground = true,
