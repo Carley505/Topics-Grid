@@ -41,6 +41,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
@@ -59,7 +60,8 @@ class MainActivity : ComponentActivity() {
                 Surface(
                     modifier = Modifier
                         .fillMaxSize()
-                        .statusBarsPadding()
+                        .statusBarsPadding(),
+                    color = MaterialTheme.colorScheme.background
                 ) {
                     TopicsGridApp()
                 }
@@ -104,20 +106,32 @@ fun TopicsCard(topic: Topic, modifier: Modifier = Modifier) {
                 contentScale = ContentScale.Crop
             )
             Column(
-                modifier = Modifier.padding(12.dp),
                 verticalArrangement = Arrangement.Center
             ) {
                 Text(
-                    text = stringResource(topic.topicResourceId)
+                    text = stringResource(topic.topicResourceId),
+                    style = MaterialTheme.typography.bodyMedium,
+                    modifier = Modifier.padding(
+                        start = 12.dp,
+                        top = 12.dp,
+                        end = 12.dp,
+                        bottom = 8.dp
+                    )
                 )
-                Row() {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
                     Icon(
                         painter = painterResource(topic.iconResourceId),
-                        contentDescription = stringResource(topic.topicResourceId)
+                        contentDescription = stringResource(topic.topicResourceId),
+                        modifier = Modifier.padding(
+                            start = 12.dp
+                        )
                     )
                     Text(
                         text = stringResource(topic.subscribersNumberResourceId),
-                        fontSize = 16.sp,
+                        style = MaterialTheme.typography.bodyMedium,
+                        modifier = Modifier.padding(start = 8.dp)
                     )
                 }
             }
