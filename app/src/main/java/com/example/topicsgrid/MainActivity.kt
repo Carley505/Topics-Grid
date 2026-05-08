@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
+import androidx.compose.foundation.lazy.grid.LazyHorizontalGrid
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.grid.itemsIndexed
@@ -36,6 +37,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
@@ -44,6 +46,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.topicsgrid.data.DataStorage
 import com.example.topicsgrid.model.Topic
 import com.example.topicsgrid.ui.theme.TopicsGridTheme
 
@@ -58,13 +61,6 @@ class MainActivity : ComponentActivity() {
                         .fillMaxSize()
                         .statusBarsPadding()
                 ) {
-//                    TopicsCard(
-//                        Topic(
-//                            imageResourceId = R.drawable.architecture,
-//                            topicResourceId = R.string.architecture,
-//                            subscribersNumberResourceId = R.string.architecture_sub
-//                        )
-//                    )
                     TopicsGridApp()
                 }
             }
@@ -74,22 +70,41 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun TopicsGridApp() {
-    Column() {
-        TestCompose()
+    Column(modifier = Modifier.padding(12.dp)) {
+        TopicsGrid(DataStorage().loadTopics())
+    }
+}
+
+@Composable
+fun TopicsGrid(topics: List<Topic>) {
+    LazyVerticalGrid(
+        columns = GridCells.Fixed(2),
+        horizontalArrangement = Arrangement.spacedBy(16.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp)
+    ) {
+        items(topics) {topic ->
+            TopicsCard(topic)
+        }
     }
 }
 
 @Composable
 fun TopicsCard(topic: Topic, modifier: Modifier = Modifier) {
-    Card(modifier = modifier) {
-        Row(modifier = Modifier.background(Color.LightGray).padding(16.dp)) {
+    Card(
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surfaceVariant
+        ),
+        modifier = modifier.height(80.dp)
+    ) {
+        Row() {
             Image(
                 painter = painterResource(topic.imageResourceId),
                 contentDescription = stringResource(topic.topicResourceId),
-                modifier = Modifier.size(80.dp),
+                modifier = Modifier.fillMaxHeight(),
                 contentScale = ContentScale.Crop
             )
             Column(
+                modifier = Modifier.padding(12.dp),
                 verticalArrangement = Arrangement.Center
             ) {
                 Text(
@@ -113,23 +128,24 @@ fun TopicsCard(topic: Topic, modifier: Modifier = Modifier) {
 @Composable
 fun TestCompose() {
     val sections = (0 until 25).toList().chunked(5)
-    LazyVerticalGrid(
-        columns = GridCells.Fixed(3),
+    LazyHorizontalGrid(
+        rows = GridCells.Fixed(3),
         horizontalArrangement = Arrangement.spacedBy(16.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp)
+        verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         sections.forEachIndexed { index, items ->
             item(span = { GridItemSpan(maxLineSpan) }) {
                 Text(
                     "This is section $index",
-                    Modifier.height(80.dp).border(1.dp, Color.DarkGray).wrapContentSize()
+                    Modifier.border(1.dp, Color.Gray).width(80.dp).wrapContentSize(),
                 )
             }
-            items(items, span = { GridItemSpan(1) }) {
-                Text(
-                    "This is item $it",
-                    Modifier.height(80.dp).border(1.dp, Color.Blue).wrapContentSize()
-                    )
+            items(
+                items,
+                // not required as it is the default
+                span = { GridItemSpan(1) },
+            ) {
+                Text("Item $it", Modifier.border(1.dp, Color.Blue).width(80.dp).wrapContentSize())
             }
         }
     }
@@ -143,13 +159,6 @@ fun TestCompose() {
 @Composable
 fun AppPreview() {
     TopicsGridTheme() {
-//        TopicsCard(
-//            Topic(
-//                imageResourceId = R.drawable.architecture,
-//                topicResourceId = R.string.architecture,
-//                subscribersNumberResourceId = R.string.architecture_sub
-//            )
-//        )
         TopicsGridApp()
     }
 }
